@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GST calculator Singapore 9%: add or remove GST, inclusive and exclusive</title>
+<meta name="description" content="Add 9% GST to a price or take it out of a GST-inclusive amount, with the 8% and 7% rates for older invoices, GST rounding and the S$1 million registration threshold. Free, no sign-up.">
+<link rel="canonical" href="https://rulecalc.io/sg-calc/gst-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta name="theme-color" content="#a92a2f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SG Pay Lab">
+<meta property="og:title" content="GST calculator Singapore: 9% inclusive and exclusive">
+<meta property="og:description" content="Add 9% GST to a price or take it out of a GST-inclusive amount, with the 8% and 7% rates for older invoices, GST rounding and the S$1 million registration threshold. Free, no sign-up.">
+<meta property="og:url" content="https://rulecalc.io/sg-calc/gst-calculator.html">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a92a2f'/%3E%3Ctext x='32' y='43' font-size='22' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+:root{
+--bg:#f7f4f4;--card:#ffffff;--ink:#1d1616;--sub:#685b5b;--line:#e8e0e0;
+--brand:#a92a2f;--brand-dark:#861f24;--brand-soft:#f8e9ea;--accent:#1f6f5c;
+--good:#0a7d5c;--bad:#b3261e;--warn:#8a5a00;--radius:16px;
+--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -18px rgba(16,24,40,.3);
+--num:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+:root{--bg:#0e1418;--card:#151d23;--ink:#edf2f5;--sub:#9aa8b3;--line:#26333c;--brand-soft:#17262a;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -22px #000}
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 14px;border-radius:10px;z-index:9}
+body>header.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,var(--card));backdrop-filter:saturate(150%) blur(12px);border-bottom:1px solid var(--line)}
+.head-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:13px;font-weight:800}
+.brand small{display:block;font-size:11.5px;font-weight:600;color:var(--sub);letter-spacing:0}
+.nav{display:flex;gap:4px;flex-wrap:wrap;font-size:13.5px;font-weight:650}
+.nav a{padding:6px 10px;border-radius:9px;color:var(--sub)}
+.nav a:hover,.nav a[aria-current]{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+main{padding:26px 0 10px}
+.hero{padding:6px 0 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(1.55rem,1rem + 2.4vw,2.4rem);line-height:1.16;letter-spacing:-.03em;margin:14px 0 10px;font-weight:830}
+h1 .hl{color:var(--brand)}
+.lede{font-size:16.5px;color:var(--sub);max-width:62ch;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;color:var(--sub);font-weight:600}
+.hero-meta span::before{content:"✓ ";color:var(--good);font-weight:800}
+.local-badge{display:inline-flex;flex-wrap:wrap;gap:4px 8px;margin-top:12px;padding:7px 13px;border:1px solid var(--line);border-radius:14px;background:var(--brand-soft);font-size:12.5px;font-weight:650}
+.answer{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;margin:20px 0 18px;padding:18px 20px;border-radius:var(--radius);background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.answer .big small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.answer .big span{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:830;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.answer .txt{font-size:13.5px;max-width:46ch;opacity:.95;line-height:1.55}
+.answer .chips-inline{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.answer .chips-inline span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px}
+.answer.neg{background:linear-gradient(100deg,var(--brand),#8a3324)}
+.calc-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;align-items:start}
+@media(max-width:860px){.calc-wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}
+.inputbox{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.inputbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.inputbox .pre,.inputbox .suf{padding:0 10px;font-size:13px;font-weight:750;color:var(--sub);background:var(--brand-soft)}
+.inputbox .pre{display:flex;align-items:center;align-self:stretch}
+.inputbox input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:10px;width:100%;font-variant-numeric:tabular-nums}
+select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:650}
+.hint{display:block;font-size:12px;color:var(--sub);margin-top:4px;line-height:1.45}
+details.adv{margin:6px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+details.adv summary{cursor:pointer;font-size:13px;font-weight:750;color:var(--brand-dark)}
+.mt8{margin-top:8px}.mt16{margin-top:16px}
+.result-card .result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.result-card h3{margin:0;font-size:16px}
+.badge{font-size:11.5px;font-weight:750;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:4px 10px}
+.bigRow{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.bigRow .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+.bigRow .num{font-size:clamp(1.45rem,3vw,1.95rem);font-weight:830;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.delta{font-size:12.5px;font-weight:750;border-radius:999px;padding:4px 10px;background:var(--brand-soft);color:var(--brand-dark)}
+.delta.neg{background:#fdecea;color:#b42318}
+.delta.pos{background:#e6f5ee;color:#0a7d5c}
+.rrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.rrow:last-child{border-bottom:0}
+.rrow .k{color:var(--sub)}
+.rrow .v{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rrow .v.neg{color:var(--bad)}
+.rrow .v.pos{color:var(--good)}
+.rrow.total{border-top:2px solid var(--line);border-bottom:0;margin-top:4px;padding-top:10px;font-weight:800;font-size:15px}
+.note{font-size:12px;color:var(--sub);margin:10px 0 0;line-height:1.5}
+.section{margin:34px 0 0}
+.section h2{font-size:clamp(1.2rem,1rem + .9vw,1.55rem);letter-spacing:-.02em;margin:0 0 6px}
+.section .sub{color:var(--sub);font-size:14px;margin:0 0 12px}
+.prose p{margin:0 0 10px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpi small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sub)}
+.kpi b{display:block;font-size:19px;letter-spacing:-.02em;margin-top:3px}
+.kpi span{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.45}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);background:var(--brand-soft)}
+table.tbl td:not(:first-child){font-variant-numeric:tabular-nums}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tr.hl td{background:var(--brand-soft);font-weight:750}
+.table-note{font-size:12px;color:var(--sub);margin:8px 0 0}
+.callout{margin-top:14px;padding:13px 15px;border-radius:13px;background:var(--brand-soft);border:1px solid var(--line);font-size:14px}
+.callout.warn{background:#fff8e8;border-color:#f2e0b6}
+@media (prefers-color-scheme: dark){.callout.warn{background:#2a2113;border-color:#4a3a1a}}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.faq details{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:0;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:750;padding:13px 15px;font-size:14.5px}
+.faq .ans{padding:0 15px 13px;font-size:14px;color:var(--ink)}
+.faq .ans p{margin:0}
+.sources{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.sources h3{margin:0 0 8px;font-size:14px}
+.sources .src-date{font-size:11.5px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 9px;margin-left:6px}
+.sources ul{margin:0;padding-left:18px}
+.sources li{margin-bottom:5px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.related a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;color:var(--ink);box-shadow:var(--shadow)}
+.related a:hover{border-color:var(--brand);text-decoration:none}
+.related strong{display:block;font-size:14.5px;letter-spacing:-.01em}
+.related span{display:block;font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.45}
+footer.site{margin-top:40px;border-top:1px solid var(--line);background:var(--card);padding:24px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.foot{font-size:13px;color:var(--sub)}
+.foot h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin:0 0 8px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin-bottom:5px}
+.foot-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.copy{font-size:12px;color:var(--sub);margin-top:18px}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Singapore GST calculator at 9%","url":"https://rulecalc.io/sg-calc/gst-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any browser","inLanguage":"en-SG","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"},"description":"Adds or removes Singapore GST at 9% (and at the 8% and 7% rates that applied before 2024), showing the GST amount, the pre-GST price and the GST-inclusive price.","featureList":["GST 9% from 1 January 2024","Add GST to an exclusive price","Remove GST from an inclusive price","8% and 7% legacy rates","Table of GST on common amounts","S$1 million registration threshold"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SG Pay Lab","item":"https://rulecalc.io/sg-calc/"},{"@type":"ListItem","position":2,"name":"Singapore GST at 9%, added or taken out","item":"https://rulecalc.io/sg-calc/gst-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add 9% GST to a price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the price before GST by 0.09 to get the GST, then add it. S$2,000 × 0.09 = S$180 of GST, S$2,180 in total. Equivalent: multiply by 1.09."}},{"@type":"Question","name":"How do I remove GST from a price that already includes it?","acceptedAnswer":{"@type":"Answer","text":"Divide by 1.09. A S$2,180 invoice contains S$2,180 ÷ 1.09 = S$2,000 before GST and S$180 of GST. Do not take 9% of S$2,180, which would give S$196.20 — that is the common mistake."}},{"@type":"Question","name":"What is the GST rate in Singapore in 2026?","acceptedAnswer":{"@type":"Answer","text":"9%, unchanged since 1 January 2024. The 8% rate applied to invoices in 2023 and 7% before that; this calculator lets you pick either for old paperwork."}},{"@type":"Question","name":"When must a business register for GST?","acceptedAnswer":{"@type":"Answer","text":"When taxable turnover exceeds S$1 million for the calendar year, or when you can reasonably expect it to exceed S$1 million in the next 12 months. Registration must be completed within 30 days of the threshold being crossed."}},{"@type":"Question","name":"Is GST charged on overseas customers?","acceptedAnswer":{"@type":"Answer","text":"Exports of goods and international services are zero-rated, so GST is 0% but still reportable. Since 2023, imported low-value goods and business-to-consumer digital services sold by overseas suppliers also carry GST."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="./"><span class="brand-mark">SG</span><span>SG Pay Lab<small>Tax, CPF and GST calculators 2026</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="income-tax-calculator.html">Income tax</a>
+      <a href="gst-calculator.html" aria-current="page">GST 9%</a>
+      <a href="index.html">CPF</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">GST 9% · inclusive or exclusive · rounded to the cent</span>
+    <h1>Singapore GST at 9%, added or taken out</h1>
+    <div class="local-badge" role="note">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+    <p class="lede">Enter an amount to get the GST, the price before GST and the price including GST — the right way round, without the divide-by-1.09 mistake.</p>
+    <div class="hero-meta">
+      <span>IRAS GST · checked 07/12/2026</span>
+      <span>100% in your browser</span>
+      <span>Free, no sign-up</span>
+    </div>
+  </section>
+
+  
+  <div class="answer" id="answerBar">
+    <div class="big"><small>GST at 9%</small><span id="aGst">S$0.00</span></div>
+    <div class="txt" id="aText">Enter an amount.</div>
+    <div class="chips-inline"><span>Before GST <b id="aNet">S$0.00</b></span><span>Including GST <b id="aGross">S$0.00</b></span></div>
+  </div>
+
+
+  <section class="section" id="calc">
+    <h2 class="sr-only" style="position:absolute;left:-9999px">Calculator</h2>
+    <div class="calc-wrap">
+      <form class="card form-card" id="form" autocomplete="off" onsubmit="return false">
+        
+        <h3>Your amount</h3>
+        <div class="field">
+          <label for="amt">Amount</label>
+          <div class="inputbox"><span class="pre">S$</span><input type="number" id="amt" value="1000" min="0" step="0.01" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="mode">What do you have?</label>
+          <select id="mode">
+            <option value="add" selected>Price before GST — add 9%</option>
+            <option value="remove">Price including GST — take 9% out</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rate">Rate</label>
+          <select id="rate">
+            <option value="0.09" selected>9% — from 1 January 2024</option>
+            <option value="0.08">8% — 2023 invoices</option>
+            <option value="0.07">7% — before 2023</option>
+          </select>
+        </div>
+        <p class="hint">GST registration is compulsory once taxable turnover exceeds S$1 million for the calendar year, or is expected to exceed it in the next 12 months.</p>
+
+      </form>
+      <div class="card result-card" id="resultCard">
+        
+        <div class="result-head"><h3>Result</h3><span class="badge" id="rRate">9%</span></div>
+        <div class="bigRow"><div><div class="lbl">GST</div><div class="num" id="rGst">S$0.00</div></div><div class="delta" id="rMethod">Amount × rate</div></div>
+        <div class="rrow"><span class="k">Amount before GST</span><span class="v" id="rNet">S$0.00</span></div>
+        <div class="rrow"><span class="k">GST</span><span class="v" id="rGst2">S$0.00</span></div>
+        <div class="rrow total"><span class="k">Amount including GST</span><span class="v" id="rGross">S$0.00</span></div>
+        <div class="rrow"><span class="k">At the old 8% rate, the GST would be</span><span class="v" id="r8">S$0.00</span></div>
+        <p class="note">GST is rounded to the nearest cent. A supply that includes GST must show the GST-inclusive price and the rate charged on the invoice.</p>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section">
+    <h2>GST on common amounts at 9%</h2>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Before GST</th><th>GST 9%</th><th>Including GST</th></tr></thead>
+        <tbody id="gstBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>The two GST sums, and why the second one surprises people</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><small>Exclusive (add GST)</small><b>× 1.09</b><span>S$1,000 becomes S$1,090. GST is 9% of the pre-GST price.</span></div>
+      <div class="kpi"><small>Inclusive (remove GST)</small><b>÷ 1.09</b><span>S$1,090 contains S$90 of GST — not S$98.10, which is 9% of the inclusive figure.</span></div>
+      <div class="kpi"><small>Rate since 2024</small><b>9%</b><span>The 2024 increase from 8% to 9% was the last step in the schedule; Budget 2026 left GST unchanged.</span></div>
+    </div>
+    <div class="callout warn"><b>Getting the direction wrong is the classic error.</b> If you multiply a GST-inclusive amount by 9%, you overstate the tax and understate your margin. To take GST out, divide by 1.09: S$120 ÷ 1.09 = S$110.09, GST S$9.91.</div>
+  </section>
+
+  <section class="section">
+    <h2>Who has to charge GST</h2>
+    <div class="two-col">
+      <div class="card"><h3>Registration</h3>
+        <ul class="prose" style="margin:0;padding-left:20px">
+          <li>Compulsory once your taxable turnover exceeds S$1 million a year, or is expected to.</li>
+          <li>Voluntary registration is possible if you make taxable supplies, and then you must stay registered for at least two years.</li>
+          <li>Zero-rated supplies (exports, international services) are taxable at 0% and still count towards the threshold.</li>
+          <li>Exempt supplies (most financial services, residential rent, digital payment tokens) do not.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>On your invoice</h3>
+        <ul class="prose" style="margin:0;padding-left:20px">
+          <li>Show the GST-inclusive amount, or the pre-GST amount plus GST and the total.</li>
+          <li>State the rate charged and your GST registration number.</li>
+          <li>Keep the tax invoice for five years — input tax can only be claimed with one.</li>
+          <li>Claim input tax on business purchases, but not on private expenses or exempt supplies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section faq" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I add 9% GST to a price?</summary><div class="ans"><p>Multiply the price before GST by 0.09 to get the GST, then add it. S$2,000 × 0.09 = S$180 of GST, S$2,180 in total. Equivalent: multiply by 1.09.</p></div></details>
+<details><summary>How do I remove GST from a price that already includes it?</summary><div class="ans"><p>Divide by 1.09. A S$2,180 invoice contains S$2,180 ÷ 1.09 = S$2,000 before GST and S$180 of GST. Do not take 9% of S$2,180, which would give S$196.20 — that is the common mistake.</p></div></details>
+<details><summary>What is the GST rate in Singapore in 2026?</summary><div class="ans"><p>9%, unchanged since 1 January 2024. The 8% rate applied to invoices in 2023 and 7% before that; this calculator lets you pick either for old paperwork.</p></div></details>
+<details><summary>When must a business register for GST?</summary><div class="ans"><p>When taxable turnover exceeds S$1 million for the calendar year, or when you can reasonably expect it to exceed S$1 million in the next 12 months. Registration must be completed within 30 days of the threshold being crossed.</p></div></details>
+<details><summary>Is GST charged on overseas customers?</summary><div class="ans"><p>Exports of goods and international services are zero-rated, so GST is 0% but still reportable. Since 2023, imported low-value goods and business-to-consumer digital services sold by overseas suppliers also carry GST.</p></div></details>
+  </section>
+
+  <section class="section">
+    <div class="sources">
+      <h3>Sources <span class="src-date">checked 2026-12-07</span></h3>
+      <ul>
+        <li>IRAS — GST rate change to 9% from 1 January 2024 — <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates" rel="noopener nofollow" target="_blank">iras.gov.sg</a>.</li>
+<li>IRAS — Do I need to register for GST? (S$1 million taxable turnover test) — <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration" rel="noopener nofollow" target="_blank">iras.gov.sg</a>.</li>
+<li>Singapore Budget 2026 — no change to GST, which stays at 9% — <a href="https://www.gov.sg/budget2026/" rel="noopener nofollow" target="_blank">gov.sg/budget2026</a>.</li>
+      </ul>
+      <p style="margin:10px 0 0">This is an estimate for planning, not payroll or tax advice. Confirm with IRAS or your payroll provider before you rely on it.</p>
+    </div>
+    <h2 class="mt16" style="font-size:1.05rem">Related calculators</h2>
+    <div class="related">
+      <a href="income-tax-calculator.html"><strong>Income tax calculator</strong><span>Resident tax bands and reliefs for YA 2026 / YA 2027.</span></a>
+<a href="index.html"><strong>CPF contribution calculator</strong><span>Employee and employer CPF under the 2026 rules.</span></a>
+<a href="https://rulecalc.io/"><strong>All free calculators</strong><span>Payroll, tax and business tools for 12 countries.</span></a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot">
+        <div class="foot-brand"><span class="brand-mark">SG</span> SG Pay Lab</div>
+        <p>Tax, CPF and GST calculators 2026. Independent tool, not affiliated with IRAS or CPF Board.</p>
+        <p><a href="privacy.html">Privacy and cookies</a></p>
+      </div>
+      <div class="foot">
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="income-tax-calculator.html">Income tax</a></li>
+          <li><a href="gst-calculator.html">GST 9%</a></li>
+          <li><a href="index.html">CPF</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4>More free calculators</h4>
+        <ul>
+          <li><a href="https://rulecalc.io/">All free calculators</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 SG Pay Lab. Rates checked 7 December 2026.</div>
+  </div>
+</footer>
+
+<script>
+
+  var LOC='en-SG';
+  var nf0=new Intl.NumberFormat(LOC,{maximumFractionDigits:0});
+  var nf2=new Intl.NumberFormat(LOC,{minimumFractionDigits:2,maximumFractionDigits:2});
+  var PRE="S$";
+  function money0(v){ return PRE+nf0.format(Math.round(v)); }
+  function money2(v){ return PRE+nf2.format(v); }
+  function num(id){ var el=document.getElementById(id); if(!el) return 0; var v=parseFloat(String(el.value).replace(/,/g,'')); return isFinite(v)?v:0; }
+  function txt(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  function pct(v){ return (v*100).toLocaleString(LOC,{maximumFractionDigits:2})+'%'; }
+  function on(ids,fn){ ids.forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener('input',fn); el.addEventListener('change',fn); } }); }
+  function qs(k){ try{ return new URLSearchParams(location.search).get(k); }catch(e){ return null; } }
+
+  function calc(){
+    var amt=num('amt'), mode=document.getElementById('mode').value, rate=parseFloat(document.getElementById('rate').value);
+    var net, gst, gross;
+    if(mode==='add'){ net=amt; gst=amt*rate; gross=amt+gst; }
+    else { gross=amt; net=amt/(1+rate); gst=gross-net; }
+    txt('aGst',money2(gst));
+    txt('aText',(mode==='add' ? 'On a '+money2(net)+' price before GST at '+(rate*100)+'%, the GST is '+money2(gst)+'.' : 'From a '+money2(gross)+' GST-inclusive amount at '+(rate*100)+'%, the GST is '+money2(gst)+' and the price before GST is '+money2(net)+'.'));
+    txt('aNet',money2(net));
+    txt('aGross',money2(gross));
+    txt('rNet',money2(net));
+    txt('rGst',money2(gst));
+    txt('rGross',money2(gross));
+    txt('rRate',(rate*100).toFixed(0)+'%');
+    txt('rGst2',money2(gst));
+    txt('r8',money2(mode==='add'?amt*0.08:amt-amt/1.08));
+    txt('rMethod',mode==='add'?'Exclusive: amount × rate':'Inclusive: amount ÷ 1.09 × 9%');
+    var rows=document.getElementById('gstBody'); rows.innerHTML='';
+    var bases=[100,250,500,1000,2500,5000,10000,50000];
+    bases.forEach(function(b){ var g=b*rate; rows.innerHTML+='<tr><td>'+money2(b)+'</td><td>'+money2(g)+'</td><td>'+money2(b+g)+'</td></tr>'; });
+  }
+  on(['amt'],calc);
+  document.getElementById('mode').addEventListener('change',calc);
+  document.getElementById('rate').addEventListener('change',calc);
+  (function(){var q=qs('amt'); if(q) document.getElementById('amt').value=q;})();
+  calc();
+
+</script>
+<script async src="https://rulecalc.io/ga4.js"></script>
+<script src="https://rulecalc.io/report-share.js"
+  data-lang="en"
+  data-report-target="#resultCard"
+  data-cta-href="https://rulecalc.io/"
+  data-cta-label="More free calculators"
+  data-cta-note="Tax and payroll tools for 12 countries"></script>
+<script src="https://rulecalc.io/url-state.js" defer></script>
+</body>
+</html>
